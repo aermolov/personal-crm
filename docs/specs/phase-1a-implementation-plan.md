@@ -11,7 +11,7 @@ Run one Spring Boot app on localhost (WSL2) with an `mcp` layer, a `crm` layer a
 In scope:
 
 - Spring Boot app with MCP Streamable HTTP endpoint.
-- `crm` layer with minimal contacts and interactions, persisted in Postgres with Flyway migrations.
+- `crm` layer with minimal contacts and interactions, persisted in Postgres with Liquibase migrations.
 - `mcp` layer with a small tool set that calls `crm` service interfaces only.
 - Postgres in Docker Compose (Postgres only in this phase).
 - Automated layer-boundary check.
@@ -72,7 +72,7 @@ Each tool needs input validation and clear error results (unknown contact, blank
 3. **Environment check in WSL.** Java 25, Docker available in WSL, Node 22.7.5 or newer for Inspector. Check: version commands succeed.
 4. **Project skeleton.** Gradle Groovy DSL (no version catalog, D13), wrapper, single module, empty Boot app, package layout `mcp` and `crm`. Check: wrapper build and context-load test pass.
 5. **Postgres via Compose.** One Postgres service, named volume, port bound to localhost only, credentials from an uncommitted `.env` with a committed `.env.example` (placeholders only). Healthcheck. Check: container healthy, app connects.
-6. **Schema.** Flyway migrations for contacts and interactions, `owner_sub` NOT NULL with indexes on it. Check: migration runs on a clean database and the app starts.
+6. **Schema.** Liquibase XML changesets for contacts and interactions, `owner_sub` NOT NULL with indexes on it. Check: migration runs on a clean database and the app starts.
 7. **`crm` layer.** Service interfaces, implementations and persistence, with `sub` as an explicit parameter. Check: service tests against real Postgres (Testcontainers or the Compose DB, decided at step 2), including user B cannot read user A's data.
 8. **`mcp` layer.** Register the tools, validate inputs, map results and errors. Check: tool tests for success and for validation and error paths.
 9. **Boundary test.** Fails if `mcp` depends on `crm` persistence types or on any data-access types. Check: a deliberate violation makes it fail, then remove it.

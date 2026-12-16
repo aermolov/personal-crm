@@ -11,7 +11,7 @@ An automated test that fails if the layer boundary is broken.
 1. Add the architecture test dependency chosen and verified in step 2 (for example ArchUnit, version supporting Java 25).
 2. Write rules, scoped to the application packages:
    - `mcp` must not depend on `crm` persistence/internal packages (entities, repositories, implementations).
-   - `mcp` must not depend on data-access types: `javax/jakarta.persistence`, `org.springframework.data..`, `org.springframework.jdbc..`, `java.sql..`, Flyway.
+   - `mcp` must not depend on data-access types: `javax/jakarta.persistence`, `org.springframework.data..`, `org.springframework.jdbc..`, `java.sql..`, or Liquibase.
    - `crm` must not depend on `mcp` or `org.springframework.ai..`.
    - `mcp` may use `crm` api package only.
 3. Make sure the rules are not vacuous: fail if no classes are matched in the packages.

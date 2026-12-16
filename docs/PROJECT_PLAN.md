@@ -64,7 +64,7 @@ flowchart TD
 | Server auth | Spring Security resource server plus the `mcp-server-security` community module | Requires WebMVC and JWT access tokens. No SSE transport, no opaque tokens. Community project, expect rough edges |
 | Layer boundary | `mcp` layer calls `crm` service interfaces only | Enforced by an automated check. Mechanism open |
 | Identity | Keycloak, one realm, one user (me), realm export committed to the repo | Client registration mechanism for Claude must be re-verified, see risks |
-| Data | Postgres plus Flyway migrations | Every row owned by and scoped to the JWT `sub` |
+| Data | Postgres plus Liquibase migrations | Every row owned by and scoped to the JWT `sub` |
 | TLS and DNS | Caddy with automatic certificates, DuckDNS | |
 | Backups | Nightly `pg_dump` to object storage | Small free allowance is enough for text data |
 

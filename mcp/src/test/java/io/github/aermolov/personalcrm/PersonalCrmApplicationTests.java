@@ -22,9 +22,14 @@ class PersonalCrmApplicationTests {
 	}
 
 	@Test
-	void flywayCreatesOwnerScopedSchemaAndConstraints() {
+	void liquibaseCreatesOwnerScopedSchemaAndConstraints() {
 		assertEquals(1, jdbcTemplate.queryForObject(
-				"SELECT COUNT(*) FROM flyway_schema_history WHERE version = '1' AND success",
+				"SELECT COUNT(*) FROM databasechangelog "
+						+ "WHERE id = '001-create-contacts-and-interactions' "
+						+ "AND author = 'aermolov' AND exectype = 'EXECUTED'",
+				Integer.class));
+		assertEquals(1, jdbcTemplate.queryForObject(
+				"SELECT COUNT(*) FROM databasechangeloglock WHERE locked = false",
 				Integer.class));
 		assertEquals(2, jdbcTemplate.queryForObject(
 				"SELECT COUNT(*) FROM information_schema.tables "

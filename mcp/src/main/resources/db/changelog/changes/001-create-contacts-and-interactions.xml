@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+		xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+		xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+		https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+	<changeSet id="001-create-contacts-and-interactions" author="aermolov">
+		<createTable tableName="contacts">
+			<column name="id" type="UUID">
+				<constraints nullable="false" primaryKey="true" primaryKeyName="contacts_pkey"/>
+			</column>
+			<column name="owner_sub" type="TEXT">
+				<constraints nullable="false"/>
+			</column>
+			<column name="name" type="TEXT">
+				<constraints nullable="false"/>
+			</column>
+			<column name="email" type="TEXT"/>
+			<column name="notes" type="TEXT"/>
+			<column name="created_at" type="TIMESTAMP WITH TIME ZONE" defaultValueDate="now()">
+				<constraints nullable="false"/>
+			</column>
+		</createTable>
+
+		<sql>
+			ALTER TABLE contacts
+			ADD CONSTRAINT contacts_name_not_blank_ck CHECK (btrim(name) &lt;&gt; '');
+		</sql>
+		<createIndex indexName="contacts_owner_sub_idx" tableName="contacts">
+			<column name="owner_sub"/>
+		</createIndex>
+
+		<createTable tableName="interactions">
+			<column name="id" type="UUID">
+				<constraints nullable="false" primaryKey="true" primaryKeyName="interactions_pkey"/>
+			</column>
+			<column name="owner_sub" type="TEXT">
+				<constraints nullable="false"/>
+			</column>
+			<column name="contact_id" type="UUID">
+				<constraints nullable="false"/>
+			</column>
+			<column name="occurred_at" type="TIMESTAMP WITH TIME ZONE">
+				<constraints nullable="false"/>
+			</column>
+			<column name="summary" type="TEXT">
+				<constraints nullable="false"/>
+			</column>
+		</createTable>
+
+		<addForeignKeyConstraint
+				baseTableName="interactions"
+				baseColumnNames="contact_id"
+				constraintName="interactions_contact_id_fkey"
+				referencedTableName="contacts"
+				referencedColumnNames="id"/>
+		<sql>
+			ALTER TABLE interactions
+			ADD CONSTRAINT interactions_summary_not_blank_ck CHECK (btrim(summary) &lt;&gt; '');
+		</sql>
+		<createIndex indexName="interactions_owner_sub_idx" tableName="interactions">
+			<column name="owner_sub"/>
+		</createIndex>
+		<createIndex indexName="interactions_owner_sub_contact_id_idx" tableName="interactions">
+			<column name="owner_sub"/>
+			<column name="contact_id"/>
+		</createIndex>
+	</changeSet>
+</databaseChangeLog>

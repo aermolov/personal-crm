@@ -17,7 +17,7 @@ Confirm from official documentation every version, artifact name, property key a
 | Starter `spring-ai-starter-mcp-server-webmvc` | Spring AI MCP server docs | exact artifact name, BOM usage |
 | MCP property keys (protocol/Streamable HTTP, endpoint path, name, version) | Spring AI MCP server reference for the pinned version | exact keys |
 | Default endpoint path (`/mcp`?) | same | exact path |
-| Flyway starter/modules for Boot 4 and Postgres | Boot 4 docs, Flyway docs | artifact names |
+| Liquibase starter for Boot 4 and PostgreSQL | Boot 4 docs, Liquibase docs | artifact name and whether a database-specific module is required |
 | Testcontainers or Compose DB for tests | Boot 4 docs | choice plus reason (needed by step 7) |
 | Architecture test tool (for example ArchUnit) | its docs/releases | version that supports Java 25 (needed by step 9) |
 | Postgres image tag | Docker Hub official image | tag |
